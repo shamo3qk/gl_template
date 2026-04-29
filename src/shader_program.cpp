@@ -105,6 +105,25 @@ std::expected<ShaderProgram, ProgramCreationError> ShaderProgram::from_source(
     return std::expected<ShaderProgram, ProgramCreationError> { std::in_place, stages, program };
 }
 
+ShaderProgram::ShaderProgram(ShaderProgram&& other)
+    : _stages(other._stages), _id(other._id)
+{
+    other._id = 0;
+    other._stages = {};
+}
+
+ShaderProgram& ShaderProgram::operator=(ShaderProgram&& other) {
+    this->~ShaderProgram();
+
+    _id = other._id;
+    other._id = 0;
+
+    _stages = other._stages;
+    other._stages = {};
+
+    return *this;
+}
+
 ShaderProgram::~ShaderProgram() {
     glDeleteShader(_stages.vertex);
     glDeleteShader(_stages.fragment);

@@ -45,10 +45,8 @@ public:
         std::optional<std::string_view> geometry = std::nullopt
     );
 
-#if 0
     ShaderProgram(ShaderProgram&& other);
     ShaderProgram& operator=(ShaderProgram&& other);
-#endif
     ~ShaderProgram();
     explicit ShaderProgram(const Stages& stages, GLuint id);
 
