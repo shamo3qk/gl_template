@@ -1,6 +1,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <expected>
+#include <filesystem>
 #include <string>
 #include <iostream>
 #include <string_view>
@@ -96,6 +97,7 @@ int main() {
     float current_time, last_time;
     current_time = last_time = glfwGetTime();
     float ts;
+    auto last_wtime = std::filesystem::last_write_time("src/shader.frag.glsl");
     while (!glfwWindowShouldClose(app.window())) {
         current_time = glfwGetTime();
         ts = current_time - last_time;
@@ -111,6 +113,20 @@ int main() {
 
         glClearColor(0.0, 0.0, 0.0, 1.0);
         glfwPollEvents();
+
+        auto current_wtime = std::filesystem::last_write_time("src/shader.frag.glsl");
+        if (current_wtime != last_wtime) {
+            last_wtime = current_wtime;
+
+            std::expected<std::string, ReadShaderError> fs_source = read_shader("src/shader.frag.glsl");
+            std::expected<ShaderProgram, ProgramCreationError> new_program = ShaderProgram::from_source(
+                { vs_source->data(), vs_source->size() },
+                { fs_source->data(), fs_source->size() }
+            );
+            if (new_program.has_value()) {
+                program = std::move(new_program);
+            }
+        }
 
         program->bind();
         glUniform1f(glGetUniformLocation(program->id(), "ts"), ts);
