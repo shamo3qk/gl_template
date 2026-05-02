@@ -32,8 +32,8 @@ void Renderer::draw_quad(const Quad quad, glm::vec3 color) {
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ib);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
 
-    auto vs_source = read_shader("src/quad.vert.glsl");
-    auto fs_source = read_shader("src/quad.frag.glsl");
+    auto vs_source = read_shader("assets/shaders/quad.vert.glsl");
+    auto fs_source = read_shader("assets/shaders/quad.frag.glsl");
     auto program = ShaderProgram::from_source(
         { vs_source->data(), vs_source->size() },
         { fs_source->data(), fs_source->size() }

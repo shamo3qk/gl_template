@@ -38,14 +38,14 @@ int main() {
     });
 
     // Vertex shader source
-    std::expected<std::string, ReadShaderError> vs_source = read_shader("src/shader.vert.glsl");
+    std::expected<std::string, ReadShaderError> vs_source = read_shader("assets/shaders/shader.vert.glsl");
     if (!vs_source.has_value()) {
         std::cerr << "Failed read vertex shader" << std::endl;
         return EXIT_FAILURE;
     }
 
     // Fragment shader source
-    std::expected<std::string, ReadShaderError> fs_source = read_shader("src/shader.frag.glsl");
+    std::expected<std::string, ReadShaderError> fs_source = read_shader("assets/shaders/shader.frag.glsl");
     if (!fs_source.has_value()) {
         std::cerr << "Failed read fragment shader" << std::endl;
         return EXIT_FAILURE;
@@ -97,7 +97,7 @@ int main() {
     float current_time, last_time;
     current_time = last_time = glfwGetTime();
     float ts;
-    auto last_wtime = std::filesystem::last_write_time("src/shader.frag.glsl");
+    auto last_wtime = std::filesystem::last_write_time("assets/shaders/shader.frag.glsl");
     while (!glfwWindowShouldClose(app.window())) {
         current_time = glfwGetTime();
         ts = current_time - last_time;
@@ -114,11 +114,11 @@ int main() {
         glClearColor(0.0, 0.0, 0.0, 1.0);
         glfwPollEvents();
 
-        auto current_wtime = std::filesystem::last_write_time("src/shader.frag.glsl");
+        auto current_wtime = std::filesystem::last_write_time("assets/shaders/shader.frag.glsl");
         if (current_wtime != last_wtime) {
             last_wtime = current_wtime;
 
-            std::expected<std::string, ReadShaderError> fs_source = read_shader("src/shader.frag.glsl");
+            std::expected<std::string, ReadShaderError> fs_source = read_shader("assets/shaders/shader.frag.glsl");
             std::expected<ShaderProgram, ProgramCreationError> new_program = ShaderProgram::from_source(
                 { vs_source->data(), vs_source->size() },
                 { fs_source->data(), fs_source->size() }
